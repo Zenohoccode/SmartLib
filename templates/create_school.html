@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card-ui mx-auto mt-4"
+style="max-width:700px;">
+
+<h2 class="mb-4">
+🏫 Tạo trường mới
+</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+Tên trường
+</label>
+
+<input
+type="text"
+name="name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Địa chỉ trường
+</label>
+
+<textarea
+name="address"
+class="form-control"
+rows="3"
+required></textarea>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-primary w-100">
+
+🏫 Tạo trường
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

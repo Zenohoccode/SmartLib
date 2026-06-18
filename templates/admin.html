@@ -1,0 +1,175 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="fw-bold mb-4">
+🛠 Quản lí tài khoản
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card-ui text-center">
+
+<h1>{{total_users}}</h1>
+
+<p>Tổng tài khoản</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-ui text-center">
+
+<h1>{{total_students}}</h1>
+
+<p>Học sinh</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-ui text-center">
+
+<h1>{{total_teachers}}</h1>
+
+<p>Giáo viên</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card-ui">
+
+<table class="table align-middle">
+
+<tr>
+
+<th>ID</th>
+
+<th>Avatar</th>
+
+<th>Họ tên</th>
+
+<th>User</th>
+
+<th>Role</th>
+
+<th>Chức năng</th>
+
+</tr>
+
+{% for u in users %}
+
+<tr>
+
+<td>
+{{u.id}}
+</td>
+
+<td>
+
+<img 
+src="/static/uploads/{{u.avatar}}"
+style="
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+">
+
+</td>
+
+<td>
+{{u.full_name}}
+</td>
+
+<td>
+{{u.username}}
+</td>
+
+<td>
+
+{% if u.role == 'teacher' %}
+
+<span class="badge bg-warning">
+Giáo viên
+</span>
+
+{% else %}
+
+<span class="badge bg-primary">
+Học sinh
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="d-flex gap-2 flex-wrap">
+
+<a 
+href="/user/{{u.id}}"
+class="btn btn-info btn-sm">
+
+👁 Xem
+
+</a>
+
+<a 
+href="/delete_user/{{u.id}}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Xoá tài khoản này?')">
+
+🗑 Xoá
+
+</a>
+
+<form 
+method="POST"
+action="/change_password/{{u.id}}"
+class="d-flex gap-2">
+
+<input 
+type="text"
+name="new_password"
+placeholder="Mật khẩu mới"
+class="form-control form-control-sm"
+required>
+
+<button class="btn btn-dark btn-sm">
+
+🔑 Đổi
+
+</button>
+
+</form>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}
+

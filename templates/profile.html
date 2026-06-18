@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+
+<!-- THÔNG TIN -->
+<div class="col-md-4">
+<div class="card p-4 text-center shadow">
+
+<img src="/static/uploads/{{user.avatar or 'default.png'}}"
+     style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+
+<h4 class="mt-2">{{user.full_name}}</h4>
+
+<p>ID: {{user.id}}</p>
+<p>{{user.role}}</p>
+
+<form method="post" action="/upload_avatar" enctype="multipart/form-data">
+<input type="file" name="avatar" class="form-control mt-2">
+<button class="btn btn-primary mt-2 w-100">Cập nhật ảnh</button>
+</form>
+<div class="card-ui mt-3 text-center">
+
+    <h3>🏫 {{school.name}}</h3>
+
+    <p class="text-muted">
+        {{school.address}}
+    </p>
+
+    <h4>
+        <span class="badge bg-success">
+            {{school.code}}
+        </span>
+    </h4>
+    <div class="card-ui mt-3">
+
+    <h4>🏅 Danh hiệu</h4>
+
+    <h3 class="text-warning">
+        {{ user.badge }}
+    </h3>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- THÔNG BÁO -->
+<div class="col-md-8">
+
+<h4>🔔 Thông báo & sách</h4>
+
+{% for b in borrows %}
+<div class="card p-3 mb-3 shadow-sm">
+
+<p><b>Sách:</b> {{b.book_id}}</p>
+
+<p><b>Ngày mượn:</b> {{b.borrow_date}}</p>
+<p><b>Hẹn trả:</b> {{b.return_date}}</p>
+
+<!-- 🔥 CHỖ QUAN TRỌNG -->
+{% if b.status == "Nhắc trả!" %}
+<div class="alert alert-danger">
+🔔 Giáo viên đang nhắc bạn trả sách!
+</div>
+{% endif %}
+
+<p><b>Trạng thái:</b> {{b.status}}</p>
+
+<p>🔁 Nhắc: {{b.remind_count}} lần</p>
+
+</div>
+{% else %}
+<p>Chưa có dữ liệu</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

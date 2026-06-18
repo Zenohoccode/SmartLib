@@ -1,0 +1,595 @@
+<!-- templates/base.html -->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartLib</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fb;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+
+    background:linear-gradient(180deg,#021B4A,#01204E,#00112C);
+
+    color:white;
+
+    padding:20px;
+
+    overflow-y:auto;
+
+    box-shadow:5px 0 20px rgba(0,0,0,0.1);
+
+    z-index:999;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:40px;
+}
+
+.logo img{
+    width:50px;
+}
+
+.logo h2{
+    font-weight:700;
+    margin:0;
+}
+
+.menu-title{
+    color:#9bb2d1;
+    font-size:13px;
+    margin-top:25px;
+    margin-bottom:10px;
+    text-transform:uppercase;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:white;
+    text-decoration:none;
+
+    padding:14px;
+    border-radius:12px;
+
+    margin-bottom:8px;
+
+    transition:0.2s;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.1);
+    transform:translateX(5px);
+}
+
+.sidebar .active{
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+}
+
+/* MAIN */
+.main{
+    margin-left:260px;
+    padding:25px;
+}
+
+/* TOPBAR */
+.topbar{
+    background:white;
+
+    padding:18px 25px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+/* SEARCH BOOK */
+.search-box{
+    position:relative;
+
+    width:100%;
+
+    max-width:500px;
+
+    flex:1;
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:#f4f7fb;
+}
+
+#searchResult{
+
+    position:absolute;
+
+    top:60px;
+
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+    display:none;
+
+    z-index:9999;
+}
+
+.search-item{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:10px;
+
+    color:black;
+
+    text-decoration:none;
+
+    transition:0.2s;
+}
+
+.search-item:hover{
+
+    background:#f4f7fb;
+}
+
+.search-item img{
+
+    width:60px;
+
+    height:80px;
+
+    border-radius:10px;
+
+    object-fit:cover;
+}
+
+/* USER */
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    flex-shrink:0;
+}
+
+.user-box img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #2563eb;
+}
+
+/* CARD */
+.card-ui{
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+
+    transition:0.2s;
+}
+
+.card-ui:hover{
+    transform:translateY(-3px);
+}
+
+/* POPUP */
+#popup{
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    background:#ef4444;
+    color:white;
+
+    padding:15px 20px;
+
+    border-radius:15px;
+
+    display:none;
+
+    z-index:9999;
+
+    animation:slide 0.3s;
+}
+
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">
+        <img src="/static/logo.png">
+        <h2>SmartLib</h2>
+    </div>
+
+    <div class="menu-title">
+        Tổng quan
+    </div>
+
+    <a href="/">
+        <i class="fa-solid fa-house"></i>
+        Trang chủ
+    </a>
+
+    <a href="/student">
+        <i class="fa-solid fa-book"></i>
+        Thư viện
+    </a>
+    <a href="/ranking_readers">
+
+    <i class="fa-solid fa-medal"></i>
+
+    Xếp hạng độc giả
+
+    </a> 
+    <a href="/ranking_books">
+        <i class="fa-solid fa-trophy"></i>
+        Xếp hạng sách
+    </a>
+
+    {% if session.get('role') == 'teacher' %}
+   
+    <div class="menu-title">
+        Giáo viên
+    </div>
+
+    <a href="/teacher">
+        <i class="fa-solid fa-book-open-reader"></i>
+        Quản lý mượn
+    </a>
+
+    <a href="/add_book">
+        <i class="fa-solid fa-square-plus"></i>
+        Thêm sách
+    </a>
+
+    <a href="/students">
+        <i class="fa-solid fa-users"></i>
+        Học sinh
+    </a>
+
+    {% endif %}
+
+    <div class="menu-title">
+        Cá nhân
+    </div>
+
+    <a href="/search_user">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Tìm tài khoản
+    </a>
+
+    <a href="/profile">
+        <i class="fa-solid fa-user"></i>
+        Trang cá nhân
+    </a>
+
+    <a href="/logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Đăng xuất
+    </a>
+
+</div>
+
+{% if session.get('role') == 'admin' %}
+
+<div class="menu-title">
+Hệ thống
+</div>
+
+<a href="/admin">
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin Panel
+
+</a>
+
+{% endif %}
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Đăng xuất
+
+</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <div class="search-box">
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Tìm sách, tác giả, thể loại...">
+
+        <div id="searchResult"></div>
+
+    </div>
+
+    <div class="user-box">
+
+        <a href="/profile" class="btn btn-warning">
+            🔔
+        </a>
+
+        <img src="/static/uploads/{{session.get('avatar','default.png')}}">
+
+        <div>
+
+            <b>{{session.get('name')}}</b>
+
+            <br>
+
+            <small>{{session.get('role')}}</small>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FLASH -->
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+{% for m in messages %}
+
+<div class="alert alert-info alert-dismissible fade show">
+
+{{m}}
+
+<button 
+type="button"
+class="btn-close"
+data-bs-dismiss="alert"></button>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+{% endwith %}
+
+<!-- CONTENT -->
+{% block content %}
+{% endblock %}
+
+</div>
+
+<!-- POPUP -->
+<div id="popup"></div>
+
+<!-- JS -->
+<script>
+
+/* SEARCH BOOK */
+
+let input =
+document.getElementById("searchInput")
+
+let result =
+document.getElementById("searchResult")
+
+if(input){
+
+input.addEventListener("keyup", ()=>{
+
+let q = input.value
+
+if(q.length == 0){
+
+result.style.display='none'
+return
+
+}
+
+fetch('/api/search_book?q=' + q)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+result.style.display='block'
+
+let html=''
+
+if(data.length==0){
+
+html=`
+<div class="p-3">
+Không tìm thấy sách
+</div>
+`
+
+}
+
+data.forEach(b=>{
+
+let remain =
+b.quantity - b.borrowed
+
+html += `
+
+<a href="/book/${b.id}"
+class="search-item">
+
+<img src="/static/uploads/${b.image}">
+
+<div>
+
+<b>${b.title}</b><br>
+
+<small>${b.author}</small><br>
+
+<small style="
+color:${remain>0?'green':'red'}
+">
+
+Còn ${remain}
+
+</small>
+
+</div>
+
+</a>
+
+`
+
+})
+
+result.innerHTML = html
+
+})
+
+})
+
+}
+
+/* CLICK OUTSIDE */
+
+document.addEventListener("click",(e)=>{
+
+if(
+input &&
+result &&
+!input.contains(e.target) &&
+!result.contains(e.target)
+){
+result.style.display='none'
+}
+
+})
+
+/* NOTIFY */
+
+function checkNotify(){
+
+fetch('/api/notify')
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.count > 0){
+
+let popup =
+document.getElementById('popup')
+
+popup.style.display='block'
+
+popup.innerHTML =
+`🔔 Bạn có ${data.count} nhắc trả sách!`
+
+setTimeout(()=>{
+
+popup.style.display='none'
+
+},4000)
+
+}
+
+})
+
+}
+
+setInterval(checkNotify,5000)
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

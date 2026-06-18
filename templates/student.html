@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">📚 Thư viện của bạn</h3>
+
+<!-- Thông tin trường -->
+<div class="card-ui mb-4 text-center">
+
+    {% if school %}
+
+    <h2>🏫 {{ school.name }}</h2>
+
+    <p>
+        <b>Danh hiệu:</b>
+        {{ user.badge }}
+    </p>
+
+    <p class="text-muted">
+        {{ school.address }}
+    </p>
+
+    <h4>
+        Mã trường:
+        <span class="badge bg-success">
+            {{ school.code }}
+        </span>
+    </h4>
+
+    {% else %}
+
+    <h4>⚠️ Bạn chưa tham gia trường nào</h4>
+
+    {% endif %}
+
+</div>
+
+<!-- Khung trường -->
+<div class="card-ui mb-4">
+
+    <h3>🏫 Trường học</h3>
+
+    {% if school %}
+
+    <p>
+        <b>Tên trường:</b>
+        {{ school.name }}
+    </p>
+
+    <p>
+        <b>Mã code:</b>
+        {{ school.code }}
+    </p>
+
+    {% else %}
+
+    <p>Bạn chưa tham gia trường nào</p>
+
+    {% endif %}
+
+</div>
+
+<!-- Danh sách sách -->
+<div class="row">
+
+{% for b in books %}
+
+<div class="col-md-4">
+
+    <div class="card shadow-sm mb-4 h-100">
+
+        {% if b.image %}
+        <img src="/static/uploads/{{ b.image }}"
+             style="height:220px; object-fit:cover; border-radius:10px 10px 0 0;">
+        {% else %}
+        <div style="height:220px; background:#eee; display:flex; align-items:center; justify-content:center;">
+            <span>No Image</span>
+        </div>
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+
+            <h5>{{ b.title }}</h5>
+
+            <p class="text-muted">
+                {{ b.author }}
+            </p>
+
+            <p>
+                <b>Thể loại:</b>
+                {{ b.category or "Không có" }}
+            </p>
+
+            <p>
+                <b>Còn:</b>
+
+                <span class="{% if b.quantity - b.borrowed > 0 %}text-success{% else %}text-danger{% endif %}">
+                    {{ b.quantity - b.borrowed }}
+                </span>
+            </p>
+
+            <div class="mt-auto">
+
+                <a href="/book/{{ b.id }}"
+                   class="btn btn-outline-primary w-100 mb-2">
+                    🔍 Xem chi tiết
+                </a>
+
+                {% if b.quantity - b.borrowed > 0 %}
+
+                <a href="/borrow/{{ b.id }}"
+                   class="btn btn-success w-100">
+                    📥 Mượn sách
+                </a>
+
+                {% else %}
+
+                <button class="btn btn-danger w-100" disabled>
+                    ❌ Hết sách
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

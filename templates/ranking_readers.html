@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card-ui p-4">
+
+        <h2 class="fw-bold mb-4 text-center">
+            🏆 TOP 10 ĐỘC GIẢ XUẤT SẮC
+        </h2>
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Hạng</th>
+
+                    <th>Học sinh</th>
+
+                    <th>Danh hiệu</th>
+
+                    <th>Số sách đã đọc</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for student, total in ranking %}
+
+                <tr>
+
+                    <td style="font-size:24px;">
+
+                        {% if loop.index == 1 %}
+                            🥇
+                        {% elif loop.index == 2 %}
+                            🥈
+                        {% elif loop.index == 3 %}
+                            🥉
+                        {% else %}
+                            #{{ loop.index }}
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="d-flex align-items-center">
+
+                            <img
+                            src="/static/avatars/{{student.avatar}}"
+                            width="50"
+                            height="50"
+                            style="
+                            border-radius:50%;
+                            object-fit:cover;
+                            margin-right:12px;">
+
+                            <div>
+
+                                <strong>
+                                    {{student.full_name}}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-warning text-dark fs-6">
+
+                            {{student.badge}}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-primary fs-6">
+
+                            {{total}} sách
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+.card-ui{
+    background:white;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.table td,
+.table th{
+    vertical-align:middle;
+}
+
+</style>
+
+{% endblock %}

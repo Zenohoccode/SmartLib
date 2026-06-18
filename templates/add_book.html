@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-3">📚 Thêm sách mới</h3>
+
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow">
+
+<div class="row">
+<div class="col-md-6">
+
+<label>Tên sách</label>
+<input class="form-control mb-3" name="title" required>
+
+<label>Tác giả</label>
+<input class="form-control mb-3" name="author" required>
+
+<label>Thể loại</label>
+<input class="form-control mb-3" name="category">
+
+<label>Số lượng</label>
+<input class="form-control mb-3" name="quantity" type="number" min="1" required>
+
+<label>Giá (không bắt buộc)</label>
+<input class="form-control mb-3" name="price" type="number">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Mô tả</label>
+<textarea class="form-control mb-3" name="description" rows="6"></textarea>
+
+<label>Bìa sách</label>
+<input type="file" class="form-control mb-3" name="image" accept="image/*">
+
+</div>
+</div>
+
+<button class="btn btn-success w-100">➕ Thêm sách</button>
+
+</form>
+
+{% endblock %}

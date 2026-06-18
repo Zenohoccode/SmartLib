@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card-ui">
+
+<h2 class="mb-4">
+🏆 TOP 10 SÁCH ĐƯỢC MƯỢN NHIỀU NHẤT
+</h2>
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Hạng</th>
+
+<th>Ảnh</th>
+
+<th>Tên sách</th>
+
+<th>Tác giả</th>
+
+<th>Lượt mượn</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for book in books %}
+
+<tr>
+
+<td>
+
+{% if loop.index == 1 %}
+🥇
+{% elif loop.index == 2 %}
+🥈
+{% elif loop.index == 3 %}
+🥉
+{% else %}
+#{{loop.index}}
+{% endif %}
+
+</td>
+
+<td>
+
+<img
+src="/static/uploads/{{book.image}}"
+width="60"
+style="border-radius:10px;">
+
+</td>
+
+<td>
+
+<b>{{book.title}}</b>
+
+</td>
+
+<td>
+
+{{book.author}}
+
+</td>
+
+<td>
+
+<span class="badge bg-success">
+    {{book.borrow_count}}
+</span>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
