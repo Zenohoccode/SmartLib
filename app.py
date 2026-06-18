@@ -10,9 +10,7 @@ app.secret_key = "secret123"
 
 # ================= CONFIG =================
 
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
-    'postgresql://postgres.stuapjjuuyvezhxwwtda:[nguyenduongchidung]@aws-1-ap-southeast-2.pooler.supabase.com:6543/postgres?pgbouncer=true'
-)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 
