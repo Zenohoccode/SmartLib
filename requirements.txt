@@ -45,6 +45,7 @@ pillow==12.1.1
 pillow-avif-plugin==1.5.5
 plotly==6.7.0
 protobuf==7.34.1
+psycopg2-binary==2.9.12
 pyarrow==24.0.0
 pydantic==2.13.4
 pydantic_core==2.46.4
